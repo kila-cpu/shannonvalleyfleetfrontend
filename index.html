@@ -73,22 +73,6 @@
   .rbtn svg{width:20px;height:20px}
   .rbtn.ghost{background:transparent;color:var(--acc-text)}
 
-  /* ---------- type picker ---------- */
-  .pick-scroll{background:var(--panel-bg)}
-  .pickbody{padding:18px 16px;display:flex;flex-direction:column;gap:12px}
-  .pickcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:19px 18px;display:flex;align-items:center;gap:16px;cursor:pointer;width:100%;text-align:left;font-family:inherit;transition:.12s}
-  .pickcard:hover{border-color:var(--acc);box-shadow:0 10px 26px -18px rgba(0,0,0,.5)}
-  .pickcard:active{transform:translateY(1px)}
-  .pickcard .pi{width:54px;height:54px;border-radius:15px;background:var(--acc-soft);color:var(--acc);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
-  .pickcard .pi svg{width:26px;height:26px}
-  .pickcard .pm{flex:1;min-width:0}
-  .pickcard .pt{display:block;font-size:19px;font-weight:850;color:var(--ink);letter-spacing:-.01em}
-  .pickcard .pd{display:block;font-size:12.5px;color:var(--sub);font-weight:600;margin-top:3px;line-height:1.4}
-  .pickcard .pc{font-size:11.5px;font-weight:800;color:var(--acc-text);background:var(--acc-soft);padding:4px 10px;border-radius:999px;margin-top:9px;display:inline-block;font-variant-numeric:tabular-nums}
-  .pickcard .pv{color:#C2C8CF;flex:0 0 auto;display:flex}
-  .pickcard .pv svg{width:18px;height:18px}
-  .pickhint{font-size:12.5px;color:var(--sub);line-height:1.5;padding:8px 6px 0;text-align:center}
-
   /* ---------- fleet: filters ---------- */
   .fleet-scroll{background:var(--panel-bg)}
   .stickytop{position:sticky;top:0;z-index:20;background:var(--panel-bg);padding:12px 14px 8px;box-shadow:0 6px 12px -12px rgba(20,30,45,.5)}
@@ -232,7 +216,7 @@
 <header class="masthead">
   <p class="eyebrow">Feature prototype</p>
   <h1>Fleet Compliance</h1>
-  <p>Look up any machine or vehicle and show its paperwork on the spot &mdash; annual <strong>GA1</strong> examinations and <strong>weekly GA2</strong> checks for plant, <strong>daily walk-around checks</strong> and <strong>12-week safety inspections</strong> for vehicles.</p>
+  <p>Look up any vehicle and show its paperwork on the spot &mdash; <strong>daily walk-around checks</strong> and <strong>12-week safety inspections</strong>, with the sheet itself one tap away.</p>
 </header>
 
 <div class="stage">
@@ -249,46 +233,18 @@
       </div>
 
       <div class="views">
-        <!-- ============ TYPE PICKER ============ -->
-        <section class="view active" data-view="pick">
+        <!-- ============ REGISTER ============ -->
+        <section class="view active" data-view="fleet">
           <div class="topbar">
             <span></span>
             <div class="ttl">Fleet Compliance<small id="asAt"></small></div>
-            <span></span>
-          </div>
-          <div class="scroll pick-scroll">
-            <div class="pickbody">
-              <button class="pickcard" data-pick="machine">
-                <span class="pi">%DIGGER%</span>
-                <span class="pm"><span class="pt">Plant</span>
-                  <span class="pd">GA1 thorough examinations and weekly GA2 checks</span>
-                  <span class="pc" id="cntPlant"></span></span>
-                <span class="pv">%CHEV%</span>
-              </button>
-              <button class="pickcard" data-pick="vehicle">
-                <span class="pi">%TRUCK%</span>
-                <span class="pm"><span class="pt">Vehicles</span>
-                  <span class="pd">Daily walk-around checks and 12-week safety inspections</span>
-                  <span class="pc" id="cntVeh"></span></span>
-                <span class="pv">%CHEV%</span>
-              </button>
-              <p class="pickhint">Pick a side of the fleet, then search within it. Machines are grouped by category.</p>
-            </div>
-          </div>
-        </section>
-
-        <!-- ============ REGISTER ============ -->
-        <section class="view" data-view="fleet">
-          <div class="topbar">
-            <button class="rbtn ghost" data-nav="pick" aria-label="Back">%ARROW_L%</button>
-            <div class="ttl" id="fTitle">Plant<small id="fSub"></small></div>
             <span></span>
           </div>
           <div class="scroll fleet-scroll" id="fleetScroll">
             <div class="stickytop">
               <div class="searchrow">
                 <span class="sic">%SEARCH%</span>
-                <input type="text" id="q" placeholder="Fleet no, serial or make..">
+                <input type="text" id="q" placeholder="Reg, VIN or make..">
               </div>
             </div>
             <div class="abody" id="abody"></div>
@@ -315,16 +271,15 @@
 
   <aside class="legend">
     <h3>What this screen does</h3>
-    <p class="sub">A lookup, not a chaser. When a client, an inspector or a site office asks to see an examination, you find the asset and show or send the certificate.</p>
+    <p class="sub">A lookup, not a chaser. When a client, an inspector or a site office asks to see a check, you find the vehicle and show or send the sheet.</p>
 
     <div class="modblock">
       <h4>%SHIELD_L% Looking something up</h4>
       <ol>
-        <li>Choose Plant or Vehicles &mdash; the two halves keep different paperwork</li>
-        <li>The register groups machines by category, so you scan a short list</li>
-        <li>Or search within that half by fleet number, reg, serial or make</li>
-        <li>Every check that applies to that asset is on its card, with the date</li>
-        <li>Open the asset for the document itself, or send the whole record</li>
+        <li>The register groups vehicles by type, so you scan a short list</li>
+        <li>Or search by registration, VIN or make</li>
+        <li>Both checks sit on the card, with the date and whether they stand</li>
+        <li>Open a vehicle for the sheet itself, or send the whole record</li>
       </ol>
     </div>
 
@@ -332,14 +287,11 @@
       <h4>%CLOCK_L% Intervals used</h4>
       <div class="rules">
         <div><b>Daily walk-around check</b><span>every day</span></div>
-        <div><b>GA2 &mdash; weekly plant check</b><span>every week</span></div>
-        <div><b>Vehicle safety inspection</b><span>12 weeks</span></div>
-        <div><b>GA1 &mdash; lifts persons</b><span>6 months</span></div>
-        <div><b>GA1 &mdash; lifting machine</b><span>12 months</span></div>
+        <div><b>Safety inspection</b><span>12 weeks</span></div>
       </div>
     </div>
 
-    <p class="tip">Dates are worked out from the last recorded examination plus the interval, so what you show someone always matches the certificate on file. Non-lifting plant reads <em>Not required</em>. Off-road and sold assets stay in the register &mdash; their old paperwork is exactly what gets asked for after the fact &mdash; and are labelled by their status rather than a compliance state.</p>
+    <p class="tip">Dates are worked out from the last recorded check plus the interval, so what you show someone always matches the sheet on file. Off-road and sold vehicles stay in the register &mdash; their old paperwork is exactly what gets asked for after the fact &mdash; and are labelled by their status rather than a compliance state.</p>
   </aside>
 </div>
 </div>
@@ -347,7 +299,6 @@
 <script>
 (function(){
 const I={
-  CHEV:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>',
   ARROW_L:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>',
   CLOCK:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
   SHIELD_L:'<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#22303F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3 7.6-8 9-5-1.4-8-4.5-8-9V6l8-3Z"/><path d="M9 12l2 2 4-4"/></svg>',
@@ -355,8 +306,6 @@ const I={
   ALERT:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></svg>',
   CHECK:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>',
   QMARK:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.4v.3M12 17h.01"/></svg>',
-  DIGGER:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h11v-4H3z"/><path d="M8 16v-4h5l4-7"/><path d="M17 5h3l1 6-4 1"/></svg>',
-  TRUCK:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17h4V6H2v11h2"/><circle cx="6.5" cy="17.5" r="1.7"/><circle cx="16.5" cy="17.5" r="1.7"/><path d="M14 9h4l3 4v4h-2"/></svg>',
   SEARCH:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg>',
   SHARE:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="M8 8l4-4 4 4"/><path d="M4 14v5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5"/></svg>',
   PDF:'<svg viewBox="0 0 24 28" fill="none"><path d="M3 2h11l6 6v18a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z" fill="#3E4C5C"/><path d="M14 2l6 6h-6z" fill="#25313E"/><text x="10.5" y="21" font-family="Arial,sans-serif" font-size="6.5" font-weight="700" fill="#fff" text-anchor="middle">PDF</text></svg>',
@@ -369,24 +318,12 @@ const $$=function(s){return Array.prototype.slice.call(root.querySelectorAll(s))
 /* ============ rules ============ */
 const RULES={
   daily:{label:'Daily',short:'Walk-around check',            rec:'Daily defect check sheet',           doc:'check sheet', days:1, warn:0, daily:true},
-  ga1 :{label:'GA1', short:'Thorough exam (machine)',  rec:'GA1 report of thorough examination', doc:'certificate', months:12, warn:30},
-  ga1p:{label:'GA1', short:'Thorough exam (lifts persons)', rec:'GA1 report of thorough examination', doc:'certificate', months:6, warn:30},
-  ga2 :{label:'GA2', short:'Weekly plant check',              rec:'GA2 weekly inspection checklist',   doc:'checklist', days:7, warn:2, weekly:true},
   insp:{label:'12wk',short:'Safety inspection',              rec:'12-week safety inspection sheet',    doc:'inspection sheet', days:84, warn:14},
 };
-const EXAMINER={daily:'Driver',ga1:'Connacht Lifting Services',ga1p:'Connacht Lifting Services',ga2:'Machine operator',insp:'Workshop'};
+const EXAMINER={daily:'Driver',insp:'Workshop'};
 const TODAY=new Date(2026,7,26);
 
 const ASSETS=[
- {id:'M-014',type:'machine',cat:'Excavator',make:'Volvo EC220E',ident:'VCEC220L0123456',status:'Active',site:'SV101 Markievicz Rd.',items:[{k:'ga1',last:'2026-03-12',ref:'GA1/2411'},{k:'ga2',last:'2026-08-24',ref:'GA2/1180'}]},
- {id:'M-021',type:'machine',cat:'Telehandler',make:'JCB 540-170',ident:'JCB540T0987654',status:'Active',site:'SV185 Ballisodare',items:[{k:'ga1',last:'2025-08-30',ref:'GA1/2298'},{k:'ga2',last:'2026-08-17',ref:'GA2/1094'}]},
- {id:'M-007',type:'machine',cat:'Boom Hoist',make:'Genie Z-45 XC',ident:'GEN-Z45-4471',status:'Active',site:'SV212 Carraroe',items:[{k:'ga1p',last:'2026-02-02',ref:'GA1/2377'},{k:'ga2',last:'2026-08-25',ref:'GA2/1204'}]},
- {id:'M-018',type:'machine',cat:'Excavator',make:'Hitachi ZX85USB',ident:'HCM8U00J1234',status:'On Hire',site:'Gilmartin Groundworks',items:[{k:'ga1',last:'2026-01-20',ref:'GA1/2352'},{k:'ga2',last:'2026-08-19',ref:'GA2/1121'}]},
- {id:'M-026',type:'machine',cat:'Telehandler',make:'Manitou MT625',ident:'MT625-77120',status:'Active',site:'SV185 Ballisodare',items:[{k:'ga1',last:'2026-07-08',ref:'GA1/2456'},{k:'ga2',last:'2026-08-26',ref:'GA2/1233'}]},
- {id:'M-052',type:'machine',cat:'Excavator',make:'Kubota KX060-5',ident:'KX060-5-30188',status:'Active',site:'SV101 Markievicz Rd.',note:'Delivered 10 Aug 2026. First thorough examination has not been recorded, so this machine should not lift until it is done.',items:[{k:'ga1',last:null},{k:'ga2',last:null}]},
- {id:'M-033',type:'machine',cat:'Dumper',make:'Thwaites 6T Swivel',ident:'THW6-118842',status:'Active',site:'SV212 Carraroe',note:'No lifting equipment fitted, so no GA1 or GA2 examination applies.',items:[{k:'ga1',na:true},{k:'ga2',na:true}]},
- {id:'M-041',type:'machine',cat:'Roller',make:'Bomag BW120AD',ident:'BW120-90455',status:'Active',site:'SV101 Markievicz Rd.',note:'No lifting equipment fitted, so no GA1 or GA2 examination applies.',items:[{k:'ga1',na:true},{k:'ga2',na:true}]},
- {id:'M-009',type:'machine',cat:'Dumper',make:'Terex TA6',ident:'TA6-660201',status:'Off-road',site:'Yard &mdash; awaiting engine',items:[{k:'ga1',last:'2025-06-14',ref:'GA1/2231'},{k:'ga2',na:true}]},
  {id:'171-D-50037',type:'vehicle',cat:'Rigid',make:'Scania P410 8x4',ident:'YS2P4X40005398112',status:'Active',site:'D. Feeney',items:[{k:'daily',last:'2026-08-26',at:'06:15',ref:'DC/9912'},{k:'insp',last:'2026-06-15',ref:'VI/3391'}]},
  {id:'07-D-44767',type:'vehicle',cat:'Road Sweeper',make:'Mercedes Atego 1523',ident:'WDB9700321L512334',status:'Active',site:'M. Kilgannon',items:[{k:'daily',last:'2026-08-21',at:'06:30',ref:'DC/9848'},{k:'insp',last:'2026-05-28',ref:'VI/3348'}]},
  {id:'12-SO-1188',type:'vehicle',cat:'Artic',make:'Volvo FH500 6x2',ident:'YV2RT40A8CB661201',status:'Active',site:'P. Devaney',items:[{k:'daily',last:'2026-08-26',at:'06:40',ref:'DC/9914'},{k:'insp',last:'2026-08-04',ref:'VI/3428'}]},
@@ -445,12 +382,11 @@ const FLEET=ASSETS.map(function(a){
 });
 
 /* ============ state ============ */
-var F={type:'machine',q:''};
+var F={q:''};
 $('#asAt').textContent='as at '+fmt(TODAY);
 
 function visible(){
   return FLEET.filter(function(a){
-    if(a.type!==F.type)return false;
     if(F.q){
       var h=[a.id,a.make,a.ident,a.cat,a.site].join(' ').toLowerCase();
       if(h.indexOf(F.q.toLowerCase())<0)return false;
@@ -483,11 +419,11 @@ function reqRows(a){
 }
 function renderRegister(){
   var list=visible(),out=[];
-  out.push('<div class="lh"><span class="lh-t">'+(F.type==='machine'?'All plant':'All vehicles')+'</span>'+
+  out.push('<div class="lh"><span class="lh-t">All vehicles</span>'+
     '<span class="lh-c">'+list.length+'</span></div>');
   if(!list.length){
-    out.push('<div class="emptybox"><b>Nothing found</b>No '+(F.type==='machine'?'machine':'vehicle')+
-      ' matches that search. Try a '+(F.type==='machine'?'fleet number, serial or make':'registration, VIN or make')+'.</div>');
+    out.push('<div class="emptybox"><b>Nothing found</b>No vehicle matches that search. '+
+      'Try a registration, VIN or make.</div>');
   } else {
     var lastCat=null;
     out=out.concat(list.map(function(a){
@@ -510,20 +446,6 @@ function renderRegister(){
   $('#abody').innerHTML=out.join('');
 }
 
-function renderPick(){
-  var m=FLEET.filter(function(a){return a.type==='machine'}).length;
-  var v=FLEET.filter(function(a){return a.type==='vehicle'}).length;
-  $('#cntPlant').textContent=m+' machines';
-  $('#cntVeh').textContent=v+' vehicles';
-}
-function openType(t){
-  F.type=t; F.q='';
-  $('#q').value='';
-  $('#q').placeholder=t==='machine'?'Fleet no, serial or make..':'Reg, VIN or make..';
-  $('#fTitle').firstChild.textContent=t==='machine'?'Plant':'Vehicles';
-  $('#fSub').textContent='as at '+fmt(TODAY);
-  render(); go('fleet'); $('#fleetScroll').scrollTop=0;
-}
 function render(){renderRegister();}
 
 /* ============ asset detail ============ */
@@ -533,12 +455,12 @@ function openAsset(id){
   $('#dTitle').firstChild.textContent=a.id;
   $('#dSub').innerHTML=a.cat+' &middot; '+a.make;
   var out=[];
-  out.push('<div class="refbar"><div><div class="rb-l">'+(a.type==='machine'?'Serial number':'VIN')+
+  out.push('<div class="refbar"><div><div class="rb-l">VIN'+
     '</div><div class="rb-v">'+a.ident+'</div></div>'+pill(a.worst,a.worst==='exc'?a.status:null)+'</div>');
   out.push('<div class="metacard">'+
-    [['Type',a.type==='machine'?'Plant &mdash; machine':'Commercial vehicle'],
+    [['Type','Commercial vehicle'],
      ['Status',a.status],
-     [a.type==='machine'?'Site':'Keeper',a.site]
+     ['Keeper',a.site]
     ].map(function(r){return '<div class="mrow"><span class="mk">'+r[0]+'</span><span class="mv">'+r[1]+'</span></div>'}).join('')+
     '</div>');
   if(a.note)out.push('<div class="notebox"><span class="ni">'+I.QMARK+'</span><span>'+a.note+'</span></div>');
@@ -558,7 +480,7 @@ function openAsset(id){
       (x.rule.daily?(x.s==='valid'?'done for today':(x.s==='soon'?'outstanding':rel(x.n))):rel(x.n))+'</div></div>';
     out.push('<div class="reqcard '+cls+'"><div class="rc-top"><div class="rc-n">'+
       '<div class="n1">'+x.rule.label+' &mdash; '+x.rule.short+'</div>'+
-      '<div class="n2">'+(x.s==='na'?'Not applicable to this machine':'Every '+interval+' &middot; '+EXAMINER[x.k])+'</div></div>'+pill(x.s)+'</div>'+
+      '<div class="n2">'+(x.s==='na'?'Not applicable to this vehicle':'Every '+interval+' &middot; '+EXAMINER[x.k])+'</div></div>'+pill(x.s)+'</div>'+
       '<div class="rc-dates">'+dates+'</div>'+
       (x.s==='na'||x.s==='norec'?'':'<div class="rc-acts">'+
         '<button class="minibtn" data-pdf="'+x.rule.label+' '+x.ref+'">'+I.PDF+'Open '+x.rule.doc+'</button></div>')+
@@ -600,14 +522,13 @@ root.addEventListener('click',function(e){
   var nav=C('[data-nav]');   if(nav){go(nav.dataset.nav);return;}
   var op=C('[data-open]');   if(op){openAsset(op.dataset.open);return;}
   var pf=C('[data-pdf]');    if(pf){toast('Opening <b>'+pf.dataset.pdf+'</b>.');return;}
-  var pk=C('[data-pick]');   if(pk){openType(pk.dataset.pick);return;}
   var ac=C('[data-act]');    if(ac){
     if(ac.dataset.act==='share')toast('Sending the <b>'+(CUR?CUR.id:'asset')+'</b> compliance record with its certificates attached.');
     return;}
   var tt=C('[data-toast]');  if(tt){toast(tt.dataset.toast);return;}
 });
 $('#q').addEventListener('input',function(e){F.q=e.target.value;render()});
-renderPick();render();
+render();
 })();
 </script>
 </body>
