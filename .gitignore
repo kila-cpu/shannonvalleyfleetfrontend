@@ -1,0 +1,7 @@
+node_modules/
+.DS_Store
+
+# Earlier desktop treatment of this feature, carrying a different client's
+# branding. Kept on disk for reference only — deliberately not in this repo.
+backoffice.html
+backoffice-artifact.html

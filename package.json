@@ -1,0 +1,13 @@
+{
+  "name": "shannonvalleyfleetfrontend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fleet Compliance — GA1 examinations, weekly GA2 checks, daily walk-around and 12-week vehicle inspections. Mobile feature prototype.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
