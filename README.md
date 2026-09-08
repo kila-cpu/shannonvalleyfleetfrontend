@@ -1,7 +1,7 @@
 # Fleet Compliance — feature design / prototype
 
-A standalone mobile feature for **looking vehicle paperwork up on demand**: every vehicle in one
-register, with **daily walk-around checks** and **12-week safety inspections**.
+A standalone **desktop** feature for **looking vehicle paperwork up on demand**: every vehicle in
+one register, with **daily walk-around checks** and **12-week safety inspections**.
 
 This is a lookup, not a compliance chaser. The job it does is: someone — a client, an inspector, a
 site office — asks to see a check, and the user finds the vehicle and shows or sends the sheet. It
@@ -11,28 +11,44 @@ Brand-neutral — no client identity, no surrounding app shell. It opens directl
 the design can be judged on its own, and the palette can be swapped for whichever product it
 lands in.
 
-## The screens
+## The screen
 
-1. **Register** — opens straight onto every vehicle, **grouped by type** (Artic, Grab, Low Loader,
-   Rigid, Road Sweeper, Tipper, Van) so you're scanning a short list. Each card leads with the
-   registration — the thing you're actually given — then make and VIN, then both checks with their
-   dates and a quiet status pill.
-2. **Search** — registration, VIN or make.
-3. **Vehicle detail** — identity, status, keeper, then a card per check with last done, next due and
-   the sheet itself: *Open check sheet* for a daily, *Open inspection sheet* for a 12-week. One
-   footer action: *Share compliance record*.
+One screen, three regions — no navigation, because on a desktop you never need to leave the list.
 
-Checks are listed most frequent first — daily, then 12-weekly.
+1. **App bar** — the feature name, the as-at date, and search (registration, VIN or make).
+2. **Type rail** (left) — All vehicles plus one row per type, each with a count. This is where the
+   fleet gets divided up; on mobile the same job was done by grouped card headings.
+3. **Table** (centre) — one row per vehicle, with the two checks as **columns**: Daily check and
+   12-week inspection. Overdue and due-soon cells are shaded, and the row carries a severity stripe
+   on its left edge. Every column sorts, both directions.
+4. **Detail panel** (right) — opens on row select and the list stays put, with the selected row
+   held highlighted. Carries the VIN, identity rows, a card per check with last done / next due and
+   *Open check sheet* / *Open inspection sheet*, the records on file, and *Share compliance record*.
 
-Each cadence is shown in its own terms rather than as one uniform countdown: a daily check reads
-*Done today · 06:40* / *Due today* / *Not done*; the 12-week inspection keeps a full date and a day
-count. A countdown in days is meaningless on a daily item, so it isn't used there.
+Escape closes the panel; rows are keyboard-reachable and open on Enter or Space.
+
+## What changed from the mobile version
+
+The mobile build is in git history at `0436aef`. Moving to desktop was a redesign of the
+presentation, not a port — the rules engine is unchanged:
+
+- **Cards became a table, and the two checks became columns.** This is the real desktop win: you
+  can read every vehicle's daily and 12-week state down two columns instead of opening each card.
+- **The drill-down became a side panel.** A phone pushes a new screen because there's no room for
+  two; a desktop keeps the list visible and puts the detail beside it.
+- **Grouped headings became a filter rail.** Sorting and grouping fight each other in one table, so
+  the division moved into the rail and the table stays a flat, sortable grid.
+- **Sorting was added.** It has no real mobile equivalent, and it's how people actually interrogate
+  a table.
+- **A colour key was added** to the header. Worth its space in a dense grid; it wasn't on mobile.
+- **A full dark palette was added.** The page now fills the viewport, so a white sheet on a dark
+  desktop would be jarring. Every colour is a token defined in all three theme states.
 
 ## Deliberately not included
 
 **No plant side.** GA1 thorough examinations and weekly GA2 checks were built and then removed —
 this is a vehicle-only feature. The engine underneath is still interval-agnostic, so a plant half
-is re-addable as data plus rules rather than as new screens.
+would return as data plus rules; on desktop it would most naturally be a second group in the rail.
 
 **No status tiles, no overdue banner, no reminders, no planner.** All four were in an earlier draft
 and were removed: they belong to a compliance-chasing tool, and this is an access tool. A red
@@ -94,7 +110,7 @@ repo is connected to a Railway service.
 
 ## Files
 
-- `index.html` — the prototype, standalone (no build step)
+- `index.html` — the desktop prototype, standalone (no build step)
 - `artifact.html` — same page as an Artifact body, for the shareable link
 - `server.js` — static file server, binds `process.env.PORT`, answers `/healthz`
 - `railway.json` — Railway build/deploy config (Nixpacks, `npm start`, health check on `/healthz`)

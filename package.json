@@ -2,7 +2,7 @@
   "name": "shannonvalleyfleetfrontend",
   "version": "1.0.0",
   "private": true,
-  "description": "Fleet Compliance — daily walk-around checks and 12-week safety inspections for vehicles. Mobile feature prototype.",
+  "description": "Fleet Compliance — daily walk-around checks and 12-week safety inspections for vehicles. Desktop feature prototype.",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
