@@ -303,38 +303,42 @@ const $$=function(s){return Array.prototype.slice.call(root.querySelectorAll(s))
 
 /* ============ rules ============ */
 const RULES={
-  daily:{label:'Daily',short:'Walk-around check', rec:'Daily defect check sheet',        doc:'check sheet',       days:1,  warn:0, daily:true},
-  insp :{label:'12wk', short:'Safety inspection', rec:'12-week safety inspection sheet', doc:'inspection sheet',  days:84, warn:14},
+  insp :{label:'12wk',    short:'Safety inspection',  rec:'12-week safety inspection sheet', doc:'inspection sheet', days:84,   warn:14},
+  service:{label:'Service',short:'Scheduled service', rec:'Service record',                  doc:'service sheet',    months:6,  warn:30},
 };
-const EXAMINER={daily:'Driver',insp:'Workshop'};
+const EXAMINER={insp:'Workshop',service:'Workshop'};
 const TODAY=new Date(2026,7,26);
 
 const ASSETS=[
- {id:'171-D-50037',cat:'Rigid',make:'Scania P410 8x4',ident:'YS2P4X40005398112',status:'Active',site:'D. Feeney',items:[{k:'daily',last:'2026-08-26',at:'06:15',ref:'DC/9912'},{k:'insp',last:'2026-06-15',ref:'VI/3391'}]},
- {id:'07-D-44767',cat:'Road Sweeper',make:'Mercedes Atego 1523',ident:'WDB9700321L512334',status:'Active',site:'M. Kilgannon',items:[{k:'daily',last:'2026-08-21',at:'06:30',ref:'DC/9848'},{k:'insp',last:'2026-05-28',ref:'VI/3348'}]},
- {id:'12-SO-1188',cat:'Artic',make:'Volvo FH500 6x2',ident:'YV2RT40A8CB661201',status:'Active',site:'P. Devaney',items:[{k:'daily',last:'2026-08-26',at:'06:40',ref:'DC/9914'},{k:'insp',last:'2026-08-04',ref:'VI/3428'}]},
- {id:'15-SO-402',cat:'Tipper',make:'DAF CF 440 FAD',ident:'XLRTEH4300G123998',status:'Active',site:'J. Currid',items:[{k:'daily',last:'2026-08-26',at:'05:50',ref:'DC/9910'},{k:'insp',last:'2026-07-21',ref:'VI/3411'}]},
- {id:'05-D-123051',cat:'Grab',make:'Scania R450 6x2',ident:'YS2R4X20005112776',status:'Active',site:'S. Brennan',items:[{k:'daily',last:'2026-08-26',at:'07:05',ref:'DC/9916'},{k:'insp',last:'2026-06-02',ref:'VI/3355'}]},
- {id:'19-SO-771',cat:'Low Loader',make:'MAN TGX 26.500',ident:'WMA06XZZ8KM712004',status:'Active',site:'T. Mullaney',items:[{k:'daily',last:'2026-08-25',at:'06:20',ref:'DC/9901'},{k:'insp',last:'2026-08-25',ref:'VI/3436'}]},
- {id:'04-D-122734',cat:'Van',make:'Iveco Daily 35S14',ident:'ZCFC135A005556201',status:'Active',site:'Workshop van',items:[{k:'daily',last:'2026-08-25',at:'08:10',ref:'DC/9903'},{k:'insp',last:'2026-08-18',ref:'VI/3433'}]},
- {id:'00-D-47049',cat:'Van',make:'Renault Master LM35',ident:'VF1MAF4CE22118330',status:'Sold',site:'Disposed 04 Jul 2026',items:[{k:'daily',last:'2026-04-07',at:'07:30',ref:'DC/8120'},{k:'insp',last:'2026-04-07',ref:'VI/3302'}]},
+ {id:'171-D-50037',cat:'Rigid',make:'Scania P410 8x4',ident:'YS2P4X40005398112',status:'Active',site:'D. Feeney',items:[{k:'insp',last:'2026-06-15',ref:'VI/3391'},{k:'service',last:'2026-04-10',ref:'SV/4471'}]},
+ {id:'07-D-44767',cat:'Road Sweeper',make:'Mercedes Atego 1523',ident:'WDB9700321L512334',status:'Active',site:'M. Kilgannon',items:[{k:'insp',last:'2026-05-28',ref:'VI/3348'},{k:'service',last:'2025-12-02',ref:'SV/4188'}]},
+ {id:'12-SO-1188',cat:'Artic',make:'Volvo FH500 6x2',ident:'YV2RT40A8CB661201',status:'Active',site:'P. Devaney',items:[{k:'insp',last:'2026-08-04',ref:'VI/3428'},{k:'service',last:'2026-06-18',ref:'SV/4620'}]},
+ {id:'15-SO-402',cat:'Tipper',make:'DAF CF 440 FAD',ident:'XLRTEH4300G123998',status:'Active',site:'J. Currid',items:[{k:'insp',last:'2026-07-21',ref:'VI/3411'},{k:'service',last:'2026-02-27',ref:'SV/4402'}]},
+ {id:'05-D-123051',cat:'Grab',make:'Scania R450 6x2',ident:'YS2R4X20005112776',status:'Active',site:'S. Brennan',items:[{k:'insp',last:'2026-06-02',ref:'VI/3355'},{k:'service',last:'2026-05-14',ref:'SV/4534'}]},
+ {id:'19-SO-771',cat:'Low Loader',make:'MAN TGX 26.500',ident:'WMA06XZZ8KM712004',status:'Active',site:'T. Mullaney',items:[{k:'insp',last:'2026-08-25',ref:'VI/3436'},{k:'service',last:'2026-03-09',ref:'SV/4419'}]},
+ {id:'04-D-122734',cat:'Van',make:'Iveco Daily 35S14',ident:'ZCFC135A005556201',status:'Active',site:'Workshop van',items:[{k:'insp',last:'2026-08-18',ref:'VI/3433'},{k:'service',last:'2026-07-22',ref:'SV/4702'}]},
+ {id:'00-D-47049',cat:'Van',make:'Renault Master LM35',ident:'VF1MAF4CE22118330',status:'Sold',site:'Disposed 04 Jul 2026',items:[{k:'insp',last:'2026-04-07',ref:'VI/3302'},{k:'service',last:'2025-11-19',ref:'SV/4160'}]},
 ];
 
 /* ============ dates ============ */
 const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 function pd(s){var p=s.split('-').map(Number);return new Date(p[0],p[1]-1,p[2]);}
 function fmt(d){return d?String(d.getDate()).padStart(2,'0')+' '+MN[d.getMonth()]+' '+d.getFullYear():'—';}
-function fmtW(d){return d?DN[d.getDay()]+' '+String(d.getDate()).padStart(2,'0')+' '+MN[d.getMonth()]:'—';}
 function addD(d,n){var r=new Date(d);r.setDate(r.getDate()+n);return r;}
+function addM(d,n){
+  var r=new Date(d.getFullYear(),d.getMonth(),1),day=d.getDate();
+  r.setMonth(r.getMonth()+n);
+  var last=new Date(r.getFullYear(),r.getMonth()+1,0).getDate();
+  r.setDate(Math.min(day,last));return r;
+}
+function step(rule,from,back){var n=back?-1:1;return rule.days?addD(from,n*rule.days):addM(from,n*rule.months);}
 function dd(a,b){return Math.round((b-a)/86400000);}
-function fmtD(d){if(!d)return '—';var n=dd(TODAY,d);return n===0?'Today':(n===-1?'Yesterday':(n===1?'Tomorrow':fmtW(d)));}
-function dfmt(rule,d){return rule.daily?fmtD(d):fmt(d);}
+function span(rule){return rule.days||rule.months*30;}
 function nd(n){return n+(Math.abs(n)===1?' day':' days');}
 function rel(n){return n<0?nd(Math.abs(n))+' overdue':(n===0?'due today':'in '+nd(n));}
 function relS(n){return n<0?Math.abs(n)+'d overdue':(n===0?'today':'in '+n+'d');}
 function every(rule){
-  if(rule.days===1)return 'day';
+  if(!rule.days)return rule.months===1?'month':rule.months+' months';
   if(rule.days%7===0)return rule.days===7?'week':(rule.days/7)+' weeks';
   return rule.days+' days';
 }
@@ -347,12 +351,12 @@ function itemState(it){
   var rule=RULES[it.k];
   if(it.na)return {k:it.k,rule:rule,s:'na'};
   if(!it.last)return {k:it.k,rule:rule,s:'norec'};
-  var last=pd(it.last),next=addD(last,rule.days),n=dd(TODAY,next);
+  var last=pd(it.last),next=step(rule,last),n=dd(TODAY,next);
   return {k:it.k,rule:rule,s:n<0?'over':(n<=rule.warn?'soon':'valid'),last:last,next:next,n:n,ref:it.ref,at:it.at};
 }
 function inService(a){return a.status==='Active'||a.status==='On Hire';}
 const FLEET=ASSETS.map(function(a){
-  var st=a.items.map(itemState).sort(function(p,q){return p.rule.days-q.rule.days});
+  var st=a.items.map(itemState).sort(function(p,q){return span(p.rule)-span(q.rule)});
   var worst=inService(a)?st.reduce(function(w,x){return RANK[x.s]>RANK[w]?x.s:w},'na'):'exc';
   return Object.assign({},a,{st:st,worst:worst,by:st.reduce(function(o,x){o[x.k]=x;return o},{})});
 });
@@ -379,8 +383,8 @@ function sorted(list){
     make:function(a){return a.make},
     keeper:function(a){return a.site},
     status:function(a){return a.worst==='exc'?-1:RANK[a.worst]},
-    daily:function(a){return a.by.daily&&a.by.daily.next?a.by.daily.next.getTime():8e15},
     insp:function(a){return a.by.insp&&a.by.insp.next?a.by.insp.next.getTime():8e15},
+    service:function(a){return a.by.service&&a.by.service.next?a.by.service.next.getTime():8e15},
   }[F.sort];
   return list.slice().sort(function(p,q){
     var A=key(p),B=key(q);
@@ -408,15 +412,11 @@ function dueCell(x){
   if(x.s==='na')return '<td><span class="cell na"><span class="c1">Not required</span></span></td>';
   if(x.s==='norec')return '<td><span class="cell norec"><span class="c1">No record</span><span class="c2">never done</span></span></td>';
   var shade=x.s==='over'?' class="due over"':(x.s==='soon'?' class="due soon"':'');
-  var c1,c2;
-  if(x.rule.daily){
-    c1=x.s==='valid'?'Done today':(x.s==='soon'?'Due today':'Not done');
-    c2=x.s==='valid'?(x.at||'today'):(x.s==='soon'?'last done yesterday':relS(x.n));
-  } else { c1=fmt(x.next); c2=relS(x.n); }
-  return '<td'+shade+'><span class="cell"><span class="c1">'+c1+'</span><span class="c2">'+c2+'</span></span></td>';
+  return '<td'+shade+'><span class="cell"><span class="c1">'+fmt(x.next)+'</span>'+
+    '<span class="c2">'+relS(x.n)+'</span></span></td>';
 }
 const COLS=[['reg','Registration'],['cat','Type'],['make','Make &amp; VIN'],['keeper','Keeper'],
-            ['daily','Daily check'],['insp','12-week inspection'],['status','Status']];
+            ['insp','12-week inspection'],['service','Service'],['status','Status']];
 function renderTable(){
   var list=sorted(visible());
   $('#cTitle').textContent=F.cat==='all'?'All vehicles':F.cat;
@@ -440,7 +440,7 @@ function renderTable(){
       '<td>'+a.cat+'</td>'+
       '<td>'+a.make+'<div class="sub2 vin">'+a.ident+'</div></td>'+
       '<td>'+a.site+'</td>'+
-      dueCell(a.by.daily)+dueCell(a.by.insp)+
+      dueCell(a.by.insp)+dueCell(a.by.service)+
       '<td>'+pill(a.worst,ex?a.status:null)+'</td></tr>';
   }).join('');
   var od=list.filter(function(a){return a.worst==='over'}).length;
@@ -471,10 +471,10 @@ function openRow(id){
       '<div class="dbox nx"><div class="dk">Next due</div><div class="dv">—</div><div class="ds">not required</div></div>';
     else if(x.s==='norec')dates='<div class="dbox"><div class="dk">Interval</div><div class="dv">Every '+every(x.rule)+'</div></div>'+
       '<div class="dbox nx"><div class="dk">Next due</div><div class="dv">—</div><div class="ds">never done</div></div>';
-    else dates='<div class="dbox"><div class="dk">Last done</div><div class="dv">'+dfmt(x.rule,x.last)+'</div>'+
-      '<div class="ds">'+(x.rule.daily&&x.at?x.at+' &middot; '+x.ref:x.ref)+'</div></div>'+
-      '<div class="dbox nx"><div class="dk">Next due</div><div class="dv">'+dfmt(x.rule,x.next)+'</div><div class="ds">'+
-      (x.rule.daily?(x.s==='valid'?'done for today':(x.s==='soon'?'outstanding':rel(x.n))):rel(x.n))+'</div></div>';
+    else dates='<div class="dbox"><div class="dk">Last done</div><div class="dv">'+fmt(x.last)+'</div>'+
+      '<div class="ds">'+x.ref+'</div></div>'+
+      '<div class="dbox nx"><div class="dk">Next due</div><div class="dv">'+fmt(x.next)+'</div>'+
+      '<div class="ds">'+rel(x.n)+'</div></div>';
     out.push('<div class="chk'+cls+'"><div class="chk-t"><div class="n">'+
       '<div class="n1">'+x.rule.label+' &mdash; '+x.rule.short+'</div>'+
       '<div class="n2">Every '+every(x.rule)+' &middot; '+EXAMINER[x.k]+'</div></div>'+pill(x.s)+'</div>'+
@@ -487,16 +487,16 @@ function openRow(id){
   a.st.forEach(function(x){
     if(x.s==='na'||x.s==='norec')return;
     var d=x.last,n=0;
-    while(n<3&&d>new Date(2025,0,1)){
+    while(n<3&&d>new Date(2024,0,1)){
       hist.push({d:new Date(d),rule:x.rule,t:x.rule.rec,who:EXAMINER[x.k],
-        ref:n===0?x.ref:x.ref.replace(/\d+$/,function(m){return String(Number(m)-n*(x.rule.daily?4:7))})});
-      d=addD(d,-x.rule.days);n++;
+        ref:n===0?x.ref:x.ref.replace(/\d+$/,function(m){return String(Number(m)-n*7)})});
+      d=step(x.rule,d,true);n++;
     }
   });
   hist.sort(function(p,q){return q.d-p.d});
   out.push('<div class="sec">Records on file</div><div class="hcard">'+hist.map(function(h){
     return '<div class="hrow"><div class="hl"><div class="ht">'+h.t+'</div><div class="hs">'+h.who+' &middot; '+h.ref+'</div></div>'+
-      '<span class="hd">'+dfmt(h.rule,h.d)+'</span><button class="hbtn" data-doc="'+h.ref+'" aria-label="Open document">'+I.DOC+'</button></div>';
+      '<span class="hd">'+fmt(h.d)+'</span><button class="hbtn" data-doc="'+h.ref+'" aria-label="Open document">'+I.DOC+'</button></div>';
   }).join('')+'</div>');
 
   $('#pBody').innerHTML=out.join('');

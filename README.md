@@ -1,7 +1,7 @@
 # Fleet Compliance — feature design / prototype
 
 A standalone **desktop** feature for **looking vehicle paperwork up on demand**: every vehicle in
-one register, with **daily walk-around checks** and **12-week safety inspections**.
+one register, with **12-week safety inspections** and the **service log**.
 
 This is a lookup, not a compliance chaser. The job it does is: someone — a client, an inspector, a
 site office — asks to see a check, and the user finds the vehicle and shows or sends the sheet. It
@@ -18,14 +18,19 @@ One screen, three regions — no navigation, because on a desktop you never need
 1. **App bar** — the feature name, the as-at date, and search (registration, VIN or make).
 2. **Type rail** (left) — All vehicles plus one row per type, each with a count. This is where the
    fleet gets divided up; on mobile the same job was done by grouped card headings.
-3. **Table** (centre) — one row per vehicle, with the two checks as **columns**: Daily check and
-   12-week inspection. Overdue and due-soon cells are shaded, and the row carries a severity stripe
-   on its left edge. Every column sorts, both directions.
+3. **Table** (centre) — one row per vehicle, with the two records as **columns**: 12-week
+   inspection and Service. Overdue and due-soon cells are shaded, and the row carries a severity
+   stripe on its left edge. Every column sorts, both directions.
 4. **Detail panel** (right) — opens on row select and the list stays put, with the selected row
-   held highlighted. Carries the VIN, identity rows, a card per check with last done / next due and
-   *Open check sheet* / *Open inspection sheet*, the records on file, and *Share compliance record*.
+   held highlighted. Carries the VIN, identity rows, a card per record with last done / next due and
+   *Open inspection sheet* / *Open service sheet*, then the records on file interleaved by date, and
+   *Share compliance record*.
 
 Escape closes the panel; rows are keyboard-reachable and open on Enter or Space.
+
+Both records are date-based, so both columns read the same way: next due date plus a day count. The
+12-week inspection runs on a fixed 84 days; the service runs on **calendar months**, so its next
+date lands on the same day of the month rather than drifting.
 
 ## What changed from the mobile version
 
@@ -33,7 +38,8 @@ The mobile build is in git history at `0436aef`. Moving to desktop was a redesig
 presentation, not a port — the rules engine is unchanged:
 
 - **Cards became a table, and the two checks became columns.** This is the real desktop win: you
-  can read every vehicle's daily and 12-week state down two columns instead of opening each card.
+  can read every vehicle's inspection and service state down two columns instead of opening each
+  card.
 - **The drill-down became a side panel.** A phone pushes a new screen because there's no room for
   two; a desktop keeps the list visible and puts the detail beside it.
 - **Grouped headings became a filter rail.** Sorting and grouping fight each other in one table, so
@@ -45,6 +51,11 @@ presentation, not a port — the rules engine is unchanged:
   desktop would be jarring. Every colour is a token defined in all three theme states.
 
 ## Deliberately not included
+
+**No daily walk-around check.** It was built and then swapped out for the service log. If both are
+wanted the engine takes any number of records per vehicle — but a third column starts to crowd the
+table, and a daily item needs the *Done today / Not done* treatment rather than a date, because a
+countdown in days says nothing useful about it.
 
 **No plant side.** GA1 thorough examinations and weekly GA2 checks were built and then removed —
 this is a vehicle-only feature. The engine underneath is still interval-agnostic, so a plant half
@@ -84,14 +95,16 @@ to produce.
 
 ## Assumptions to confirm
 
-- **Intervals are defaults, not law as coded**: daily walk-around check (1 day), safety inspection
-  84 days. If any vehicle runs a 6- or 8-week inspection cycle, that becomes a per-vehicle setting.
-- Warning windows: 14 days on the 12-week inspection. A daily check has no warning window — it is
-  done today or it isn't.
-- The daily check is attributed to the **driver** and the inspection to the **workshop**; both are
-  single strings in `EXAMINER` if that's wrong.
+- **The service interval is time-based here — 6 months — and that is the assumption most likely to
+  be wrong.** Plenty of fleets service on **mileage** (every 25,000 or 30,000 km) rather than on a
+  date. That is a different rule shape: it needs a current odometer reading per vehicle, which has
+  to come from somewhere and goes stale in a lookup tool. Worth settling before this gets built.
+- Safety inspection is 84 days. If any vehicle runs a 6- or 8-week cycle, that becomes a
+  per-vehicle setting.
+- Warning windows: 14 days on the 12-week inspection, 30 days on the service.
+- Both records are attributed to the **workshop**; single strings in `EXAMINER` if that's wrong.
 - `TODAY` is pinned to **26 Aug 2026** so the demo stays stable; a real build uses the current date.
-- Sample data is 8 vehicles covering overdue, due soon, valid, off-road and sold.
+- Sample data is 8 vehicles covering overdue, due soon, valid and sold.
 
 ## Run locally
 
