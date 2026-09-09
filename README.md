@@ -20,17 +20,27 @@ One screen, three regions — no navigation, because on a desktop you never need
    fleet gets divided up; on mobile the same job was done by grouped card headings.
 3. **Table** (centre) — one row per vehicle, with the two records as **columns**: 12-week
    inspection and Service. Overdue and due-soon cells are shaded, and the row carries a severity
-   stripe on its left edge. Every column sorts, both directions.
+   stripe on its left edge. Every column sorts, both directions. **Clicking a record cell goes
+   straight to that record's full history**; clicking anywhere else on the row opens the overview.
 4. **Detail panel** (right) — opens on row select and the list stays put, with the selected row
-   held highlighted. Carries the VIN, identity rows, a card per record with last done / next due and
-   *Open inspection sheet* / *Open service sheet*, then the records on file interleaved by date, and
-   *Share compliance record*.
+   held highlighted. It has two levels:
+   - **Overview** — VIN, type, status, odometer, then a card per record with last done / next due,
+     *Latest sheet*, and *All N records*.
+   - **Record history** — every completed inspection or service for that vehicle, most recent first,
+     each with its date, reference, who signed it, and its own sheet to open. A 12-week inspection
+     carries its outcome (no defects / defects rectified / advisory noted); a service carries the
+     odometer reading it was done at. The back arrow returns to the overview.
+
+   *Share compliance record* sits in the footer of both levels.
 
 Escape closes the panel; rows are keyboard-reachable and open on Enter or Space.
 
 Both records are date-based, so both columns read the same way: next due date plus a day count. The
 12-week inspection runs on a fixed 84 days; the service runs on **calendar months**, so its next
 date lands on the same day of the month rather than drifting.
+
+Sample history is generated backwards from each vehicle's last recorded date at its own interval —
+nine inspections and seven services per vehicle — so the drill-in has something real-shaped to show.
 
 ## What changed from the mobile version
 
@@ -51,6 +61,10 @@ presentation, not a port — the rules engine is unchanged:
   desktop would be jarring. Every colour is a token defined in all three theme states.
 
 ## Deliberately not included
+
+**No keeper column.** Who holds the vehicle was in an earlier draft and was removed; it also came
+out of the search, since searching a field you can't see is confusing. The odometer took its place
+in the panel.
 
 **No daily walk-around check.** It was built and then swapped out for the service log. If both are
 wanted the engine takes any number of records per vehicle — but a third column starts to crowd the
@@ -99,6 +113,12 @@ to produce.
   be wrong.** Plenty of fleets service on **mileage** (every 25,000 or 30,000 km) rather than on a
   date. That is a different rule shape: it needs a current odometer reading per vehicle, which has
   to come from somewhere and goes stale in a lookup tool. Worth settling before this gets built.
+  The odometer is already carried per vehicle and per service record, so the data is half of the
+  way there — what's missing is where a live reading comes from.
+- **Inspection outcomes and service odometer readings in the history are invented sample values.**
+  They are there because a history list of bare dates and references is thin, and because "was
+  there a defect on that inspection?" is a question people actually ask. Whether real records carry
+  those fields is worth checking.
 - Safety inspection is 84 days. If any vehicle runs a 6- or 8-week cycle, that becomes a
   per-vehicle setting.
 - Warning windows: 14 days on the 12-week inspection, 30 days on the service.
