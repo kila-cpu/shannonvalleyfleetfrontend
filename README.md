@@ -27,9 +27,10 @@ One screen, three regions — no navigation, because on a desktop you never need
    - **Overview** — VIN, type, status, odometer, then a card per record with last done / next due,
      *Latest sheet*, and *All N records*.
    - **Record history** — every completed inspection or service for that vehicle, most recent first,
-     each with its date, reference, who signed it, and its own sheet to open. A 12-week inspection
-     carries its outcome (no defects / defects rectified / advisory noted); a service carries the
-     odometer reading it was done at. The back arrow returns to the overview.
+     each with its date, reference, who signed it, and a **View inspection sheet** / **View service
+     sheet** button underneath it. A 12-week inspection carries its outcome (no defects / defects
+     rectified / advisory noted); a service carries the odometer reading it was done at. The back
+     arrow returns to the overview.
 
    *Share compliance record* sits in the footer of both levels.
 

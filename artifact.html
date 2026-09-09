@@ -196,16 +196,15 @@
   .obtn:hover{border-color:var(--acc-line);color:var(--acc-text)}
   .obtn svg{width:14px;height:14px}
   .hcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:2px 14px}
-  .hrow{display:flex;align-items:center;gap:11px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .hrow{padding:11px 0;border-bottom:1px solid var(--line)}
   .hrow:last-child{border-bottom:0}
-  .hrow .hl{flex:1;min-width:0}
   .hrow .ht{font-size:12.5px;font-weight:800}
   .hrow .hs{font-size:11px;color:var(--sub);margin-top:1px;font-weight:600}
-  .hrow .hd{font-size:11.5px;font-weight:800;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
-  .hbtn{width:28px;height:28px;border-radius:7px;border:1px solid var(--line2);background:var(--card);color:var(--sub);
-    cursor:pointer;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
-  .hbtn:hover{color:var(--acc-text);border-color:var(--acc-line)}
-  .hbtn svg{width:13px;height:13px}
+  .vbtn{margin-top:8px;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);
+    background:var(--card);color:var(--ink);border-radius:7px;padding:6px 12px;
+    font-size:11.5px;font-weight:800;cursor:pointer;transition:.12s}
+  .vbtn:hover{border-color:var(--acc-line);color:var(--acc-text)}
+  .vbtn svg{width:12px;height:12px}
 
   /* ---------- toast ---------- */
   .toast{position:fixed;right:24px;bottom:24px;background:var(--ink);color:var(--app);padding:12px 18px;border-radius:9px;
@@ -512,10 +511,10 @@ function renderHist(a,k){
     '<div class="dates">'+datesFor(x)+'</div></div>');
   out.push('<div class="sec">Completed &mdash; '+x.done.length+' on file</div>');
   out.push('<div class="hcard">'+x.done.map(function(h,i){
-    return '<div class="hrow"><div class="hl"><div class="ht">'+fmt(h.d)+
+    return '<div class="hrow"><div class="ht">'+fmt(h.d)+
       (i===0?' <span class="latest">latest</span>':'')+'</div>'+
-      '<div class="hs">'+h.ref+' &middot; '+h.by+' &middot; '+h.note+'</div></div>'+
-      '<button class="hbtn" data-doc="'+x.rule.label+' '+h.ref+'" aria-label="Open sheet">'+I.DOC+'</button></div>';
+      '<div class="hs">'+h.ref+' &middot; '+h.by+' &middot; '+h.note+'</div>'+
+      '<button class="vbtn" data-doc="'+x.rule.label+' '+h.ref+'">'+I.DOC+'View '+x.rule.doc+'</button></div>';
   }).join('')+'</div>');
   out.push('<p class="hnote">Every '+x.rule.doc+' held for this vehicle, most recent first. '+
     'Open one on its own, or send the whole record from below.</p>');
